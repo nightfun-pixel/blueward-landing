@@ -1,0 +1,11 @@
+.wrangler/
+preview/
+tools/
+_site/
+functions/
+_headers
+_redirects
+_routes.json
+*.log
+.DS_Store
+Thumbs.db
