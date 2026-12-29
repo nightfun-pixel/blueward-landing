@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-12-29T03:01:47+00:00",
+  "launcher": {
+    "version": "0.2.3",
+    "published_utc": "2026-12-25T00:41:20Z",
+    "size": 5783040,
+    "sha256": "54c17cb01694a2c9cddcd015cee9c1480d4eee28d761941a562f3e78bc8d2f4a",
+    "url": "https://github.com/nightfun-pixel/ap-launcher/releases/download/launcher-v0.2.3/BLUEWARD.exe"
+  },
+  "patch": {
+    "revision": "36345835",
+    "tag": "patch-36345835",
+    "url": "https://github.com/nightfun-pixel/ap-launcher/releases/tag/patch-36345835",
+    "published_utc": "2026-12-28T18:20:47Z",
+    "payloads": 64,
+    "art": 214,
+    "added": 17,
+    "changed": 0,
+    "removed": 0,
+    "delta_size": 181972787,
+    "full_size": 617417117
+  },
+  "translation": {
+    "exported_rows": 197009,
+    "total_active": 197230,
+    "translated_rows": 197011,
+    "percent": 99.9,
+    "export_id": 47
+  },
+  "downloads": {
+    "total": 798,
+    "updated_utc": "2026-12-29T03:01:47+00:00"
+  }
+}
