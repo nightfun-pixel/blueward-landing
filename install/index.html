@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как установить русификатор Azur Promilia (Азур Промилия) на ПК — BLUEWARD</title>
+  <meta name="description" content="Пошаговая инструкция со скриншотами: где скачать японский клиент Azur Promilia (включая способ через cmd для Беларуси и РФ), как установить русификатор BLUEWARD, обновить после патча и вернуть оригинал.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101113">
+  <link rel="canonical" href="https://blueward.tech/install/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "BLUEWARD",
+        "item": "https://blueward.tech/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Как установить перевод",
+        "item": "https://blueward.tech/install/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Как установить русификатор Azur Promilia (Азур Промилия) на ПК",
+    "description": "Пошаговая инструкция по установке, обновлению и откату русского перевода Azur Promilia через лаунчер BLUEWARD на Windows 10 и 11.",
+    "inLanguage": "ru-RU",
+    "totalTime": "PT5M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "BLUEWARD.exe"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Скачайте официальный японский клиент Azur Promilia",
+        "text": "Скачайте игру с azurpromilia.jp/PCdownload или напрямую установщик Yostar (~180 МБ). Если в Беларуси, России или СНГ браузер не начинает загрузку, используйте команду curl в командной строке Windows (Win + R, cmd)."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Скачайте BLUEWARD и закройте игру",
+        "text": "Скачайте BLUEWARD.exe с blueward.tech или GitHub, затем полностью закройте Azur Promilia и лаунчер Yostar, включая значок в трее."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Запустите лаунчер и проверьте папку игры",
+        "text": "Откройте BLUEWARD.exe. Лаунчер сам найдёт установленную игру и покажет состояние перевода.",
+        "image": "https://blueward.tech/assets/guide/step-main.webp"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Установите или обновите перевод",
+        "text": "Нажмите «Установить перевод» или «Обновить перевод» и дождитесь окончания загрузки и замены файлов.",
+        "image": "https://blueward.tech/assets/guide/step-progress.webp"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 5,
+        "name": "Как обновить игру или вернуть оригинал",
+        "text": "На вкладке «Патчи и файлы» можно вернуть японский оригинал, проверить целостность файлов или перевести лаунчер Yostar.",
+        "image": "https://blueward.tech/assets/guide/step-files.webp"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 6,
+        "name": "Настройки и кэш оригиналов",
+        "text": "В разделе «Настройки» можно сменить папку игры, выключить фоновое видео, проверить версию BLUEWARD и управлять кэшем оригиналов.",
+        "image": "https://blueward.tech/assets/guide/step-settings.webp"
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="BLUEWARD">
+  <meta property="og:title" content="Как установить русификатор Azur Promilia (Азур Промилия) на ПК">
+  <meta property="og:description" content="Пошаговая инструкция со скриншотами по установке русского перевода Azur Promilia через BLUEWARD.">
+  <meta property="og:url" content="https://blueward.tech/install/">
+  <meta property="og:image" content="https://blueward.tech/assets/guide/step-main.webp">
+  <meta property="og:image:width" content="940">
+  <meta property="og:image:height" content="660">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="../assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=7">
+  <link rel="stylesheet" href="../cover.css?v=8">
+  <script src="../script.js?v=12" defer></script>
+</head>
+<body class="cover-page">
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <div class="guide-top">
+    <header class="cover-head">
+      <div class="shell cover-head-inner">
+        <a class="cover-brand" href="../" aria-label="BLUEWARD, на главную">
+          <span class="cover-brand-star" aria-hidden="true"></span>
+          <span>BLUEWARD</span>
+        </a>
+        <nav class="cover-nav" aria-label="Разделы сайта">
+          <a href="../#coverage">Что переведено</a>
+          <a href="./" aria-current="page">Инструкция</a>
+          <a href="../#download">Скачать</a>
+          <a href="../#faq">Вопросы</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="guide-hero">
+      <div class="shell guide-wrap">
+        <nav class="guide-breadcrumb" aria-label="Навигация">
+          <a href="../">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span>Как установить перевод</span>
+        </nav>
+        <h1>Как установить русификатор Azur Promilia на ПК</h1>
+        <p class="guide-lead">Короткая пошаговая инструкция для японского клиента «Азур Промилия» на Windows 10 и 11. Всё делается через один файл BLUEWARD.exe — без ручной распаковки архивов и без правки папок.</p>
+        <p class="guide-meta">Лаунчер BLUEWARD <span data-launcher-version>0.2.3</span> · перевод обновлён <time datetime="2026-12-28T21:20:47+03:00" data-patch-date-short>28 декабря в 21:20 МСК</time></p>
+      </div>
+    </section>
+  </div>
+
+  <main id="main" class="guide-body">
+    <article class="shell guide-wrap">
+      <section class="guide-checklist" aria-labelledby="prep-title">
+        <h2 id="prep-title">Что понадобится перед стартом</h2>
+        <ul>
+          <li>Японский ПК-клиент <strong>Azur Promilia</strong>, установленный на Windows 10 или 11 (x64).</li>
+          <li>Полностью закрытая игра и официальный лаунчер <strong>Yostar</strong> — проверьте значок в области уведомлений рядом с часами.</li>
+          <li>Один файл <strong>BLUEWARD.exe</strong> (5,8&nbsp;МБ) со <a href="../#download">страницы загрузки</a> или из <a href="https://github.com/nightfun-pixel/AZUR-PROMILIA-launcher/releases/tag/launcher-v0.2.3">релизов GitHub</a>.</li>
+        </ul>
+      </section>
+
+      <section class="guide-step" id="get-client">
+        <p class="guide-step-kicker">Если игра ещё не установлена</p>
+        <h2>Где скачать японский клиент Azur Promilia</h2>
+        <p>BLUEWARD переводит официальную японскую ПК-версию Azur Promilia (Азур Промилия) для Windows. Если клиент ещё не стоит, скачать его можно напрямую с официальных серверов Yostar:</p>
+        <p class="guide-links">
+          <a href="https://azurpromilia.jp/PCdownload" target="_blank" rel="noopener noreferrer">Официальная страница загрузки</a>
+          <a href="https://launcher-pkg-azupro-jp.yo-star.com/install_pkg/game_launcher/AZUPRO_JP/AZUPRO_JP_Gamelauncher-1.8.1-setup.exe" rel="noopener noreferrer">Прямой установщик Yostar (~180&nbsp;МБ)</a>
+        </p>
+        <h3>Если кнопка на сайте не работает (для игроков из Беларуси, России и СНГ)</h3>
+        <p>У части пользователей — чаще всего из Беларуси и России — при нажатии на кнопку скачивания на официальном сайте браузер открывает вкладку и сразу закрывает её, либо загрузка не стартует из-за региональных ограничений. В этом случае установщик можно скачать напрямую через стандартную командную строку Windows:</p>
+        <p>Нажмите <code class="guide-inline-code">Win + R</code>, введите <code class="guide-inline-code">cmd</code>, нажмите <code class="guide-inline-code">Enter</code> и вставьте команду:</p>
+        <div class="guide-code-box">
+          <code class="guide-code" data-copy-text="cmd-installer">curl -L -o "%USERPROFILE%\Desktop\AZUPRO_setup.exe" "https://launcher-pkg-azupro-jp.yo-star.com/install_pkg/game_launcher/AZUPRO_JP/AZUPRO_JP_Gamelauncher-1.8.1-setup.exe"</code>
+          <div class="guide-code-actions">
+            <button class="hash-copy" type="button" data-copy-btn="cmd-installer" hidden>
+              <span class="copy-action">Скопировать команду</span>
+            </button>
+            <p class="copy-status" data-copy-msg="cmd-installer" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <p>Если побегут проценты загрузки — установщик <code class="guide-inline-code">AZUPRO_setup.exe</code> появится прямо на Рабочем столе. Если загрузка не пошла и через <code class="guide-inline-code">curl</code>, включите VPN (например, на Японию) на время скачивания и первого входа в лаунчер.</p>
+      </section>
+
+      <section class="guide-step" id="step-1">
+        <p class="guide-step-kicker">Шаг 1</p>
+        <h2>Запустите BLUEWARD и убедитесь, что игра найдена</h2>
+        <p>Откройте скачанный <strong>BLUEWARD.exe</strong>. Лаунчер сам находит папку с установленной игрой в стандартных каталогах Yostar и проверяет, есть ли свежий перевод. Если игра установлена в нестандартном месте, путь можно указать вручную в разделе «Настройки».</p>
+        <figure class="guide-figure">
+          <img src="../assets/guide/step-main.webp" width="940" height="660" alt="Главный экран лаунчера BLUEWARD 0.2.3 с активной русской локализацией и кнопками Играть, Переустановить, Вернуть оригинал и Вернуть Yostar" loading="eager">
+          <figcaption class="guide-figcaption">Главное окно BLUEWARD 0.2.3: здесь видны статус перевода, кнопка запуска игры и быстрый откат к японскому оригиналу.</figcaption>
+        </figure>
+      </section>
+
+      <section class="guide-step" id="step-2">
+        <p class="guide-step-kicker">Шаг 2</p>
+        <h2>Установите или обновите перевод</h2>
+        <p>Нажмите <strong>«Установить перевод»</strong> (или <strong>«Обновить перевод»</strong>, если старая версия уже стоит). Лаунчер пройдёт четыре этапа: проверит исходные файлы игры, скачает компактное обновление, распакует его и аккуратно заменит нужные ресурсы.</p>
+        <p>Если на этом этапе нужно прервать загрузку, можно безопасно нажать <strong>«Отмена»</strong> — файлы игры останутся нетронутыми.</p>
+        <figure class="guide-figure">
+          <img src="../assets/guide/step-progress.webp" width="940" height="660" alt="Экран установки перевода в лаунчере BLUEWARD с этапами Проверка, Загрузка, Распаковка, Установка и шкалой прогресса 42 процента" loading="lazy">
+          <figcaption class="guide-figcaption">Процесс установки: проверка, загрузка компактного обновления (~182&nbsp;МБ вместо полного архива), распаковка и установка.</figcaption>
+        </figure>
+      </section>
+
+      <section class="guide-step" id="step-3">
+        <p class="guide-step-kicker">Шаг 3</p>
+        <h2>Запустите игру</h2>
+        <p>Дождитесь статуса «Русская локализация активна» и нажмите <strong>«Играть»</strong> прямо в BLUEWARD. Отдельно открывать официальный лаунчер Yostar не нужно.</p>
+      </section>
+
+      <section class="guide-step" id="step-4">
+        <p class="guide-step-kicker">Шаг 4</p>
+        <h2>Как вернуть оригинал или починить файлы</h2>
+        <p>Во вкладке <strong>«Патчи и файлы»</strong> собраны все сервисные действия: проверка обновлений, кнопка <strong>«Вернуть оригинал»</strong> для полного отката на японский язык, <strong>«Проверить и починить»</strong> (если после сбоя или обновления игры пропал интерфейс) и переключатель перевода самого лаунчера Yostar.</p>
+        <figure class="guide-figure">
+          <img src="../assets/guide/step-files.webp" width="940" height="660" alt="Вкладка Патчи и файлы в лаунчере BLUEWARD с кнопками Проверить, Вернуть оригинал, Проверить и починить и Вернуть Yostar" loading="lazy">
+          <figcaption class="guide-figcaption">Вкладка «Патчи и файлы»: откат, восстановление оригиналов с серверов игры и управление переводом лаунчера Yostar.</figcaption>
+        </figure>
+      </section>
+
+      <section class="guide-step" id="step-5">
+        <p class="guide-step-kicker">Шаг 5</p>
+        <h2>Настройки, фоновое видео и кэш оригиналов</h2>
+        <p>В разделе <strong>«Настройки»</strong> можно выбрать другую папку игры, отключить фоновую анимацию (если нужно сэкономить ресурсы ПК), выключить автопроверку обновлений или очистить кэш сохранённых оригиналов. Там же есть ссылка на Telegram с новостями и актуальная версия самого лаунчера.</p>
+        <figure class="guide-figure">
+          <img src="../assets/guide/step-settings.webp" width="940" height="660" alt="Вкладка Настройки в лаунчере BLUEWARD 0.2.3 с выбором папки игры, переключателем фонового видео и кэшем оригиналов" loading="lazy">
+          <figcaption class="guide-figcaption">Раздел «Настройки»: путь к клиенту Azur Promilia, фоновое видео, кэш оригиналов и ссылка на Telegram-канал.</figcaption>
+        </figure>
+      </section>
+
+      <section class="guide-callout" aria-labelledby="trouble-title">
+        <h2 id="trouble-title">Если что-то пошло не так</h2>
+        <ul>
+          <li><strong>После патча игры пропал текст или меню.</strong> Закройте игру и Yostar, откройте BLUEWARD и нажмите «Проверить и починить» во вкладке «Патчи и файлы» — лаунчер восстановит оригиналы с официальных серверов игры.</li>
+          <li><strong>Лаунчер пишет, что игра или Yostar запущены.</strong> Проверьте трей справа внизу: официальный лаунчер часто сворачивается туда вместо закрытия.</li>
+          <li><strong>Стоит старая версия BLUEWARD (0.2.0 или 0.2.1).</strong> В них была ошибка самообновления — скачайте 0.2.3 один раз вручную, дальше обновления приходят автоматически.</li>
+          <li><strong>Про античит.</strong> Русификатор заменяет файлы клиента. Как на это реагирует античит ACE, мы не проверяли.</li>
+        </ul>
+      </section>
+
+      <div class="guide-actions">
+        <a class="cta cover-cta" href="https://github.com/nightfun-pixel/AZUR-PROMILIA-launcher/releases/download/launcher-v0.2.3/BLUEWARD.exe">
+          <span class="cta-label">Скачать BLUEWARD для Windows</span>
+        </a>
+        <a class="guide-back" href="../">← Вернуться на главную</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="cover-footer">
+    <div class="shell">
+      <div class="cover-footer-top">
+        <div class="cover-footer-id">
+          <a class="cover-brand" href="../" aria-label="BLUEWARD, на главную">
+            <span class="cover-brand-star" aria-hidden="true"></span>
+            <span>BLUEWARD</span>
+          </a>
+          <p class="cover-footer-tagline">Фанатский русификатор Azur Promilia (Азур Промилия) для японского клиента на ПК.</p>
+        </div>
+        <div class="cover-footer-actions">
+          <a class="cta cover-cta" href="https://github.com/nightfun-pixel/AZUR-PROMILIA-launcher/releases/download/launcher-v0.2.3/BLUEWARD.exe">
+            <span class="cta-label">Скачать для Windows</span>
+          </a>
+          <nav class="cover-footer-links" aria-label="Ссылки проекта">
+            <a href="../">Главная</a>
+            <a href="https://t.me/nightwave_ru">Telegram</a>
+            <a href="https://discord.gg/hMuCmrAuw">Discord</a>
+            <a href="https://github.com/nightfun-pixel/AZUR-PROMILIA-launcher">GitHub</a>
+          </nav>
+        </div>
+      </div>
+      <p class="cover-legal">Azur Promilia © Manjuu Co., Ltd. / Yostar, Inc. BLUEWARD — неофициальный фанатский проект.</p>
+    </div>
+  </footer>
+</body>
+</html>

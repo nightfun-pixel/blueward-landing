@@ -1,8 +1,12 @@
 (() => {
-  const CACHE_KEY = "blueward_live_v2";
+  const CACHE_KEY = "blueward_live_v3";
   const CACHE_TTL_MS = 30 * 60 * 1000;
+  const REPO_URL = "https://github.com/nightfun-pixel/AZUR-PROMILIA-launcher";
   const RELEASES_API =
-    "https://api.github.com/repos/nightfun-pixel/ap-launcher/releases?per_page=100";
+    "https://api.github.com/repos/nightfun-pixel/AZUR-PROMILIA-launcher/releases?per_page=100";
+  const SCRIPT_URL = document.currentScript ? document.currentScript.src : location.href;
+  const STATUS_URL = new URL("api/status.json", SCRIPT_URL).toString();
+  const DOWNLOADS_URL = new URL("api/downloads.json", SCRIPT_URL).toString();
   const PATCH_TAG_RE = /^patch-(\d+)$/;
   const LAUNCHER_TAG_RE = /^launcher-v(\d+\.\d+\.\d+)$/;
   const STATS_COMMENT_RE = /<!--\s*blueward-stats:(\{[\s\S]*?\})\s*-->/;
@@ -13,7 +17,7 @@
   ];
 
   const hasHttp = /^https?:$/.test(location.protocol);
-  if (hasHttp && (document.querySelector("[data-download-total]") || document.querySelector("[data-stat-rev]"))) {
+  if (hasHttp && (document.querySelector("[data-download-total]") || document.querySelector("[data-stat-published-date]") || document.querySelector("[data-patch-date-short]"))) {
     updateSiteData();
   }
 
@@ -129,11 +133,15 @@
       renderDownloadCount(data.downloads);
     }
 
+    let launcherVer = "";
+    const lvEl = document.querySelector("[data-launcher-version]");
     if (data.launcher && data.launcher.version) {
-      const lvEl = document.querySelector("[data-launcher-version]");
-      if (lvEl && compareSemver(data.launcher.version, lvEl.textContent.trim()) >= 0) {
-        lvEl.textContent = data.launcher.version;
+      launcherVer = String(data.launcher.version);
+      if (lvEl && compareSemver(launcherVer, lvEl.textContent.trim()) >= 0) {
+        lvEl.textContent = launcherVer;
       }
+    } else if (lvEl) {
+      launcherVer = lvEl.textContent.trim();
     }
 
     const patch = data.patch;
@@ -146,99 +154,105 @@
     const dayMonth = pubIso ? formatMskDayMonth(pubIso) : "";
     const timeText = pubIso ? formatMskTime(pubIso) : "";
     const dateTimeLabel = dateText && timeText ? `${dateText}, ${timeText}\u00a0МСК` : dateText;
-
-    const heroRev = document.querySelector("[data-patch-rev]");
-    if (heroRev) heroRev.textContent = rev;
-    setTimeEl(document.querySelector("[data-patch-date-short]"), pubIso, dateTimeLabel);
-
-    const statRev = document.querySelector("[data-stat-rev]");
-    if (statRev) statRev.textContent = rev;
-
+    const shortLabel = dayMonth && timeText ? `${dayMonth} в ${timeText}\u00a0МСК` : dayMonth;
     const deltaLabel = formatMb(patch.delta_size);
-    const fullLabel = formatMb(patch.full_size);
-    const statDelta = document.querySelector("[data-stat-delta]");
-    if (statDelta && deltaLabel) statDelta.textContent = `дельта ~${deltaLabel}`;
 
-    const statPayloads = document.querySelector("[data-stat-payloads]");
-    if (statPayloads && Number.isSafeInteger(patch.payloads) && patch.payloads > 0) {
-      statPayloads.textContent = String(patch.payloads);
-    }
-    const statArt = document.querySelector("[data-stat-art]");
-    if (statArt && Number.isSafeInteger(patch.art) && patch.art > 0) {
-      statArt.textContent = `и ${formatInt(patch.art)} ${pluralRu(patch.art, "картинка", "картинки", "картинок")} интерфейса`;
+    setTimeEl(document.querySelector("[data-patch-date-short]"), pubIso, shortLabel);
+
+    const artBigEl = document.querySelector("[data-stat-art-big]");
+    const artNoteEl = document.querySelector("[data-stat-art-note]");
+    if (Number.isSafeInteger(patch.art) && patch.art > 0) {
+      if (artBigEl) artBigEl.textContent = formatInt(patch.art);
+      if (artNoteEl) {
+        artNoteEl.textContent = `${pluralRu(patch.art, "баннер", "баннера", "баннеров")}, кнопок и табличек`;
+      }
     }
 
     const pubDateContainer = document.querySelector("[data-stat-published-date]");
-    if (pubDateContainer && dateText) {
+    if (pubDateContainer && dayMonth) {
       const timeChild = pubDateContainer.querySelector("time");
       if (timeChild) {
-        setTimeEl(timeChild, pubIso, dateText);
+        setTimeEl(timeChild, pubIso, dayMonth);
       } else {
-        pubDateContainer.textContent = dateText;
+        pubDateContainer.textContent = dayMonth;
       }
     }
-    const pubTimeEl = document.querySelector("[data-stat-published-time]");
-    if (pubTimeEl && timeText) {
-      pubTimeEl.textContent = `выложен в ${timeText}\u00a0МСК`;
+    const pubNoteEl = document.querySelector("[data-stat-published-note]");
+    if (pubNoteEl && timeText) {
+      pubNoteEl.textContent = deltaLabel
+        ? `выложен в ${timeText}\u00a0МСК · обновление ~${deltaLabel}`
+        : `выложен в ${timeText}\u00a0МСК`;
     }
 
     if (tr && Number.isSafeInteger(tr.exported_rows) && tr.exported_rows > 0) {
-      const rowsEl = document.querySelector("[data-stat-rows]");
-      if (rowsEl) rowsEl.textContent = formatInt(tr.exported_rows);
-      const pctEl = document.querySelector("[data-stat-percent]");
-      if (pctEl && Number.isFinite(tr.percent) && tr.percent > 0 && Number.isSafeInteger(tr.total_active) && tr.total_active > 0) {
-        const pctStr = tr.percent.toFixed(1).replace(".", ",");
-        pctEl.textContent = `${pctStr}\u00a0% из ${formatInt(tr.total_active)}`;
+      const pctBigEl = document.querySelector("[data-stat-percent-big]");
+      if (pctBigEl && Number.isFinite(tr.percent) && tr.percent > 0) {
+        pctBigEl.textContent = `${tr.percent.toFixed(1).replace(".", ",")}\u00a0%`;
+      }
+      const rowsNoteEl = document.querySelector("[data-stat-rows-note]");
+      if (rowsNoteEl) {
+        const thousands = Math.round(tr.exported_rows / 1000);
+        rowsNoteEl.textContent = `~${formatInt(thousands)}\u00a0тыс. строк сюжета, заданий и меню`;
       }
     }
 
     setTimeEl(document.querySelector("[data-release-date]"), pubIso, dateTimeLabel);
 
     const headlineEl = document.querySelector("[data-release-headline]");
-    if (headlineEl) headlineEl.textContent = `Вышел перевод под ревизию ${rev}`;
+    if (headlineEl) headlineEl.textContent = "Перевод обновлён под свежий патч игры";
 
     const newsPatchEl = document.querySelector("[data-news-patch]");
     if (newsPatchEl) {
-      const parts = [];
+      const titleText = dayMonth ? `Свежий перевод от ${dayMonth}` : "Свежий перевод";
       const diffBits = [];
       if (Number.isSafeInteger(patch.added) && patch.added > 0) {
-        diffBits.push(`добавлено ${formatInt(patch.added)} ${pluralRu(patch.added, "новая строка", "новые строки", "новых строк")}`);
+        diffBits.push(`перевели ${formatInt(patch.added)} ${pluralRu(patch.added, "новую строку", "новые строки", "новых строк")}`);
       }
       if (Number.isSafeInteger(patch.changed) && patch.changed > 0) {
-        diffBits.push(`обновлено ${formatInt(patch.changed)} ${pluralRu(patch.changed, "строка", "строки", "строк")}`);
+        diffBits.push(`обновили ${formatInt(patch.changed)} ${pluralRu(patch.changed, "строку", "строки", "строк")}`);
       }
-      if (diffBits.length) parts.push(diffBits.join(", "));
-      const pkgBits = [];
-      if (Number.isSafeInteger(patch.payloads) && patch.payloads > 0) {
-        pkgBits.push(`${formatInt(patch.payloads)} ${pluralRu(patch.payloads, "файл", "файла", "файлов")}`);
+      let sentence = "";
+      if (diffBits.length) {
+        sentence += ` — ${diffBits.join(" и ")} из последнего патча игры`;
+        if (Number.isSafeInteger(patch.art) && patch.art > 0) {
+          sentence += ` и сохранили все ${formatInt(patch.art)} ${pluralRu(patch.art, "картинку", "картинки", "картинок")} интерфейса.`;
+        } else {
+          sentence += ".";
+        }
+      } else if (Number.isSafeInteger(patch.art) && patch.art > 0) {
+        sentence += ` — адаптировали перевод и все ${formatInt(patch.art)} ${pluralRu(patch.art, "картинку", "картинки", "картинок")} интерфейса под обновление игры.`;
+      } else {
+        sentence += " — адаптировали перевод под последнее обновление игры.";
       }
-      if (Number.isSafeInteger(patch.art) && patch.art > 0) {
-        pkgBits.push(`${formatInt(patch.art)} ${pluralRu(patch.art, "картинка", "картинки", "картинок")}`);
+      if (deltaLabel && timeText) {
+        sentence += ` Обновление весит около ${deltaLabel}, выложено в ${timeText}\u00a0МСК.`;
+      } else if (deltaLabel) {
+        sentence += ` Обновление весит около ${deltaLabel}.`;
+      } else if (timeText) {
+        sentence += ` Выложено в ${timeText}\u00a0МСК.`;
       }
-      if (pkgBits.length) parts.push(`обновлено ${pkgBits.join(" и ")}`);
-
-      const sizeBits = [];
-      if (deltaLabel) sizeBits.push(`дельта ~${deltaLabel}`);
-      if (fullLabel) sizeBits.push(`полный архив ~${fullLabel}`);
-
-      let summary = parts.length ? ` — ${parts.join(", ")}` : "";
-      if (sizeBits.length) summary += ` (${sizeBits.join(" · ")})`;
-      summary += ".";
-      if (dateText && timeText) summary += ` Выложен ${dateText} в ${timeText}\u00a0МСК.`;
 
       const strong = document.createElement("strong");
-      strong.textContent = `Свежий перевод под ${rev}`;
+      strong.textContent = titleText;
       newsPatchEl.textContent = "";
       newsPatchEl.appendChild(strong);
-      newsPatchEl.appendChild(document.createTextNode(summary));
+      newsPatchEl.appendChild(document.createTextNode(sentence));
+    }
+
+    const sideMetaEl = document.querySelector("[data-side-meta]");
+    if (sideMetaEl) {
+      const bits = [];
+      if (launcherVer) bits.push(`Лаунчер ${launcherVer}`);
+      bits.push(`версия клиента ${rev}`);
+      sideMetaEl.textContent = bits.join(" · ");
     }
 
     const patchLink = document.querySelector("[data-patch-link]");
     if (patchLink) {
       if (typeof patch.url === "string" && patch.url.startsWith("https://github.com/")) {
-        patchLink.setAttribute("href", patch.url);
+        patchLink.setAttribute("href", patch.url.replace("/ap-launcher/", "/AZUR-PROMILIA-launcher/"));
       } else {
-        patchLink.setAttribute("href", `https://github.com/nightfun-pixel/ap-launcher/releases/tag/patch-${rev}`);
+        patchLink.setAttribute("href", `${REPO_URL}/releases/tag/patch-${rev}`);
       }
       if (dayMonth) patchLink.textContent = `Патч перевода от ${dayMonth}`;
     }
@@ -310,7 +324,7 @@
 
   async function fetchLocalStatus() {
     try {
-      const res = await fetch("api/status.json", { cache: "no-store" });
+      const res = await fetch(STATUS_URL, { cache: "no-store" });
       if (!res.ok) return null;
       const doc = await res.json();
       if (!doc || typeof doc !== "object") return null;
@@ -327,7 +341,7 @@
 
   async function fetchLocalDownloads() {
     try {
-      const res = await fetch("api/downloads.json");
+      const res = await fetch(DOWNLOADS_URL);
       if (!res.ok) return null;
       const doc = await res.json();
       return doc && Number.isSafeInteger(doc.total) && doc.total >= 0 ? doc.total : null;
@@ -385,7 +399,7 @@
             bestPatch = {
               revision: pMatch[1],
               tag,
-              url: rel.html_url || `https://github.com/nightfun-pixel/ap-launcher/releases/tag/${tag}`,
+              url: rel.html_url || `${REPO_URL}/releases/tag/${tag}`,
               published_utc: rel.published_at || "",
               payloads: stats && Number.isSafeInteger(stats.payloads) ? stats.payloads : 0,
               art: stats && Number.isSafeInteger(stats.art) ? stats.art : 0,
@@ -484,6 +498,46 @@
         if (hashText && window.getSelection) {
           const range = document.createRange();
           range.selectNodeContents(hashText);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+      }
+    });
+  }
+
+  const copyButtons = document.querySelectorAll("[data-copy-btn]");
+  for (const btn of copyButtons) {
+    const key = btn.getAttribute("data-copy-btn");
+    if (!key) continue;
+    const textEl = document.querySelector(`[data-copy-text="${key}"]`);
+    const statusEl = document.querySelector(`[data-copy-msg="${key}"]`);
+    const labelEl = btn.querySelector(".copy-action");
+    if (!textEl) continue;
+    const defaultLabel = labelEl ? labelEl.textContent : "";
+    let timer = 0;
+    btn.hidden = false;
+
+    btn.addEventListener("click", async () => {
+      window.clearTimeout(timer);
+      const value = textEl.textContent.trim();
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) {
+          throw new Error("clipboard unavailable");
+        }
+        await navigator.clipboard.writeText(value);
+        if (labelEl) labelEl.textContent = "Скопировано";
+        if (statusEl) statusEl.textContent = "Команда скопирована.";
+        timer = window.setTimeout(() => {
+          if (labelEl) labelEl.textContent = defaultLabel;
+          if (statusEl) statusEl.textContent = "";
+        }, 2000);
+      } catch {
+        if (labelEl) labelEl.textContent = defaultLabel;
+        if (statusEl) statusEl.textContent = "Выделите и скопируйте команду";
+        if (window.getSelection) {
+          const range = document.createRange();
+          range.selectNodeContents(textEl);
           const selection = window.getSelection();
           selection.removeAllRanges();
           selection.addRange(range);
